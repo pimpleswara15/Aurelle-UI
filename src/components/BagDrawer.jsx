@@ -162,7 +162,7 @@ export function BagDrawer({
                               type="button"
                               onClick={() => onRemoveItem(item.product.id, item.size)}
                               aria-label={`Remove ${item.product.name}`}
-                              className="flex h-9 w-9 shrink-0 items-center justify-center text-plum/55 transition-colors hover:text-plum"
+                              className="flex h-11 w-11 shrink-0 items-center justify-center text-plum/55 transition-colors active:text-plum [@media(hover:hover)]:hover:text-plum"
                             >
                               <Trash2 className="h-4 w-4" strokeWidth={1.3} />
                             </button>
@@ -177,7 +177,7 @@ export function BagDrawer({
                                 type="button"
                                 onClick={() => onUpdateQty(item.product.id, item.size, -1)}
                                 aria-label="Decrease quantity"
-                                className="flex h-9 w-9 items-center justify-center text-plum hover:bg-ivory"
+                                className="flex h-11 w-11 items-center justify-center text-plum active:bg-ivory [@media(hover:hover)]:hover:bg-ivory"
                               >
                                 <Minus className="h-3.5 w-3.5" />
                               </button>
@@ -188,7 +188,7 @@ export function BagDrawer({
                                 type="button"
                                 onClick={() => onUpdateQty(item.product.id, item.size, 1)}
                                 aria-label="Increase quantity"
-                                className="flex h-9 w-9 items-center justify-center text-plum hover:bg-ivory"
+                                className="flex h-11 w-11 items-center justify-center text-plum active:bg-ivory [@media(hover:hover)]:hover:bg-ivory"
                               >
                                 <Plus className="h-3.5 w-3.5" />
                               </button>
@@ -278,7 +278,7 @@ export function BagDrawer({
                                 key={opt}
                                 type="button"
                                 onClick={() => setPackagingStyle(opt)}
-                                className={`min-h-[40px] border px-3 font-sans text-[11px] ${
+                                className={`min-h-[44px] border px-3 font-sans text-[11px] ${
                                   packagingStyle === opt
                                     ? 'border-plum bg-plum text-pearl'
                                     : 'border-champagne/40 text-plum'
@@ -301,7 +301,7 @@ export function BagDrawer({
                                 type="button"
                                 onClick={() => setRibbon(r)}
                                 aria-label={r.label}
-                                className={`flex h-10 w-10 items-center justify-center border ${
+                                className={`flex h-11 w-11 items-center justify-center border ${
                                   ribbon.id === r.id ? 'border-plum' : 'border-champagne/35'
                                 }`}
                               >

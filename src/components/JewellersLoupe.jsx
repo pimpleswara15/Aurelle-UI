@@ -13,6 +13,8 @@ export function JewellersLoupe({
   className = '',
   imgClassName = '',
   enableMobileZoom = false,
+  onInspect,
+  inspectLabel,
   children,
 }) {
   const containerRef = useRef(null);
@@ -40,7 +42,6 @@ export function JewellersLoupe({
     const rect = containerRef.current.getBoundingClientRect();
     const rawX = clientX - rect.left;
     const rawY = clientY - rect.top;
-    // Clamp lens center inside container on touch so lens never overflows screen/card edges
     const pad = hoverActive ? 0 : loupeSize / 2 + 4;
     const x = Math.max(pad, Math.min(rect.width - pad, rawX));
     const y = Math.max(pad, Math.min(rect.height - pad, rawY));
@@ -89,14 +90,22 @@ export function JewellersLoupe({
     }
   };
 
+  const handleTouchStart = (e) => {
+    if (hoverActive || !touchMode || !e.touches?.[0]) return;
+    updateLoupeAtPoint(e.touches[0].clientX, e.touches[0].clientY);
+  };
+
   const handleTouchMove = (e) => {
     if (hoverActive || !touchMode || !e.touches?.[0]) return;
     updateLoupeAtPoint(e.touches[0].clientX, e.touches[0].clientY);
   };
 
-  const handleTouchStart = (e) => {
-    if (hoverActive || !touchMode || !e.touches?.[0]) return;
-    updateLoupeAtPoint(e.touches[0].clientX, e.touches[0].clientY);
+  const handleImageAreaClick = (e) => {
+    if (!hoverActive && touchMode) {
+      updateLoupeAtPoint(e.clientX, e.clientY);
+      return;
+    }
+    onInspect?.();
   };
 
   const showLens = (hoverActive && loupe.visible) || (!hoverActive && touchMode && loupe.visible);
@@ -112,29 +121,52 @@ export function JewellersLoupe({
       style={{ touchAction: !hoverActive && touchMode ? 'none' : 'pan-y' }}
       className={`relative overflow-hidden ${className}`}
     >
-      <img
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        style={{ objectPosition }}
-        className={`h-full w-full object-cover ${imgClassName}`}
-      />
+      {onInspect ? (
+        <button
+          type="button"
+          onClick={handleImageAreaClick}
+          aria-label={inspectLabel || `Inspect ${alt}`}
+          className="block h-full w-full cursor-pointer text-left active:opacity-95 focus-visible:outline-offset-4"
+        >
+          <img
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            style={{ objectPosition }}
+            className={`h-full w-full object-cover ${imgClassName}`}
+          />
+        </button>
+      ) : (
+        <img
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          onClick={!hoverActive && touchMode ? handleImageAreaClick : undefined}
+          style={{ objectPosition }}
+          className={`h-full w-full object-cover ${imgClassName}`}
+        />
+      )}
 
       {children}
 
-      {/* Mobile Touch Loupe Toggle Button (prevents scroll conflict unless toggled ON) */}
+      {/* Mobile Touch Loupe Toggle Button (keeps page scroll normal until toggled ON) */}
       {!hoverActive && enableMobileZoom && (
         <button
           type="button"
           onClick={toggleTouchLoupe}
           aria-pressed={touchMode}
           aria-label={touchMode ? 'Exit 2.2x loupe inspection' : 'Activate 2.2x touch loupe'}
-          className="absolute bottom-3 left-3 z-20 inline-flex min-h-[44px] items-center gap-1.5 border border-champagne/75 bg-plum/88 px-3 text-[10px] uppercase tracking-[0.16em] text-pearl backdrop-blur-sm"
+          className={`absolute bottom-3 left-3 z-20 inline-flex min-h-[44px] items-center gap-1.5 border px-3 text-[10px] uppercase tracking-[0.16em] backdrop-blur-sm transition-colors ${
+            touchMode
+              ? 'border-champagne bg-champagne text-plum'
+              : 'border-champagne/75 bg-plum/88 text-pearl active:bg-plum'
+          }`}
         >
           {touchMode ? (
             <>
-              <ZoomOut className="h-3.5 w-3.5 text-champagne" />
+              <ZoomOut className="h-3.5 w-3.5" />
               <span>Done · Drag Lens</span>
             </>
           ) : (

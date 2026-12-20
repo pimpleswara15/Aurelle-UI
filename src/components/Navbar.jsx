@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Heart, Menu, Search, ShoppingBag, X } from 'lucide-react';
 import { COLLECTIONS } from '../data/aurelleData';
 import { LUXURY_EASE } from './RevealText';
-import { useReducedMotionSafe } from '../hooks/useReducedMotionSafe';
+import { useFinePointer, useReducedMotionSafe } from '../hooks/useReducedMotionSafe';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
@@ -39,6 +39,7 @@ export function Navbar({
   const [burstKey, setBurstKey] = useState(0);
   const [hoveredCol, setHoveredCol] = useState(COLLECTIONS[0]);
   const reduced = useReducedMotionSafe();
+  const isFine = useFinePointer();
   const menuButtonRef = useRef(null);
   const megaTimerRef = useRef(null);
 
@@ -84,6 +85,7 @@ export function Navbar({
   }, [megaOpen]);
 
   const openMega = () => {
+    if (!isFine) return;
     clearTimeout(megaTimerRef.current);
     setMegaOpen(true);
   };
@@ -425,7 +427,7 @@ export function Navbar({
                             },
                           }
                     }
-                    className="flex min-h-[48px] items-baseline justify-between font-display text-3xl font-light text-pearl transition-colors hover:text-champagne"
+                    className="flex min-h-[48px] items-baseline justify-between font-display text-3xl font-light text-pearl transition-colors active:text-champagne [@media(hover:hover)]:hover:text-champagne"
                   >
                     <span>{item.label}</span>
                     <span className="font-sans text-[11px] tracking-[0.24em] text-champagne/80">

@@ -42,16 +42,16 @@ export function CampaignSection({ currency = 'USD', onDiscoverCampaign, onQuickV
     const onKey = (e) => {
       if (e.key === 'Escape') setActiveSpot(null);
     };
-    const onDocClick = (e) => {
+    const onDocPointerDown = (e) => {
       if (!e.target?.closest?.('[data-hotspot]')) {
         setActiveSpot(null);
       }
     };
     window.addEventListener('keydown', onKey);
-    document.addEventListener('click', onDocClick);
+    document.addEventListener('pointerdown', onDocPointerDown);
     return () => {
       window.removeEventListener('keydown', onKey);
-      document.removeEventListener('click', onDocClick);
+      document.removeEventListener('pointerdown', onDocPointerDown);
     };
   }, [activeSpot]);
 
@@ -104,7 +104,9 @@ export function CampaignSection({ currency = 'USD', onDiscoverCampaign, onQuickV
                 }}
                 aria-expanded={isOpen}
                 aria-label={`Inspect ${product.name}`}
-                className="flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-champagne bg-plum/75 text-pearl backdrop-blur-sm transition-transform duration-300 hover:scale-110"
+                className={`flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-champagne bg-plum/80 text-pearl backdrop-blur-sm transition-transform duration-300 active:scale-95 [@media(hover:hover)]:hover:scale-110 ${
+                  isOpen ? 'ring-2 ring-champagne/60' : ''
+                }`}
               >
                 {isOpen ? (
                   <X className="h-3.5 w-3.5 text-champagne" strokeWidth={1.5} />
@@ -113,6 +115,7 @@ export function CampaignSection({ currency = 'USD', onDiscoverCampaign, onQuickV
                 )}
               </button>
 
+              {/* Desktop / Tablet Anchored Tooltip (sm+) */}
               <AnimatePresence>
                 {isOpen && (
                   <motion.div
@@ -120,13 +123,13 @@ export function CampaignSection({ currency = 'USD', onDiscoverCampaign, onQuickV
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
                     transition={{ duration: 0.25, ease: LUXURY_EASE }}
-                    className={`absolute top-6 z-30 w-56 max-w-[calc(100vw-2rem)] border border-champagne/60 bg-pearl p-3.5 text-plum shadow-xl ${spot.tooltipAlign}`}
+                    className={`absolute top-6 z-30 hidden w-56 max-w-[calc(100vw-2rem)] border border-champagne/60 bg-pearl p-3.5 text-plum shadow-xl sm:block ${spot.tooltipAlign}`}
                   >
                     <p className="editorial-label text-[9px] text-aged-gold">{product.collection}</p>
                     <p className="mt-0.5 font-display text-lg font-normal text-plum">
                       {product.name}
                     </p>
-                    <div className="mt-1 flex items-center justify-between">
+                    <div className="mt-1 flex items-center justify-between gap-2">
                       <span className="font-sans text-xs tabular-nums text-plum/80">
                         {formatPrice(product.price, currency)}
                       </span>
@@ -136,7 +139,7 @@ export function CampaignSection({ currency = 'USD', onDiscoverCampaign, onQuickV
                           setActiveSpot(null);
                           onQuickView?.(product);
                         }}
-                        className="editorial-underline font-sans text-[10px] uppercase tracking-[0.18em] text-aged-gold hover:text-plum"
+                        className="editorial-underline inline-flex min-h-[44px] items-center px-1 font-sans text-[10px] uppercase tracking-[0.18em] text-aged-gold hover:text-plum"
                       >
                         Inspect
                       </button>
@@ -147,6 +150,61 @@ export function CampaignSection({ currency = 'USD', onDiscoverCampaign, onQuickV
             </div>
           );
         })}
+
+        {/* Mobile Viewport-Clamped Hotspot Card (< sm) so tooltips never clip at 320px */}
+        <AnimatePresence>
+          {activeSpot &&
+            (() => {
+              const spot = HOTSPOTS.find((s) => s.id === activeSpot);
+              const product = spot && PRODUCTS.find((p) => p.id === spot.productId);
+              if (!product) return null;
+              return (
+                <motion.div
+                  key={`mobile-${spot.id}`}
+                  data-hotspot="true"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 6 }}
+                  transition={{ duration: 0.25, ease: LUXURY_EASE }}
+                  className="pointer-events-auto absolute inset-x-4 top-16 z-30 border border-champagne/70 bg-pearl/98 p-4 text-plum shadow-2xl sm:hidden"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="editorial-label text-[9px] text-aged-gold">
+                        {product.collection}
+                      </p>
+                      <p className="mt-0.5 font-display text-xl font-normal text-plum">
+                        {product.name}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveSpot(null)}
+                      aria-label="Close look tooltip"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center text-plum active:opacity-70"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                  <div className="mt-2 flex items-center justify-between gap-3 border-t border-champagne/30 pt-2">
+                    <span className="font-sans text-sm tabular-nums text-plum/85">
+                      {formatPrice(product.price, currency)}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveSpot(null);
+                        onQuickView?.(product);
+                      }}
+                      className="inline-flex min-h-[44px] items-center bg-plum px-4 font-sans text-[10px] uppercase tracking-[0.18em] text-pearl active:bg-aged-gold"
+                    >
+                      Inspect
+                    </button>
+                  </div>
+                </motion.div>
+              );
+            })()}
+        </AnimatePresence>
       </div>
 
       {/* Magazine-Style Vertical Marginalia */}

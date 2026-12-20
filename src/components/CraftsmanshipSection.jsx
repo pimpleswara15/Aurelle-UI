@@ -110,13 +110,17 @@ function JourneyVisualOverlay({ stageIndex, reduced }) {
                   setSelectedTerm(item);
                 }}
                 style={{ left: item.x, top: item.y }}
-                className={`absolute -translate-x-1/2 -translate-y-1/2 border px-2 py-0.5 font-sans text-[9px] uppercase tracking-[0.16em] transition-colors ${
-                  active
-                    ? 'border-champagne bg-champagne text-plum'
-                    : 'border-champagne/60 bg-plum/90 text-pearl hover:border-champagne'
-                }`}
+                className="group absolute flex min-h-[44px] min-w-[44px] -translate-x-1/2 -translate-y-1/2 items-center justify-center"
               >
-                {item.label}
+                <span
+                  className={`border px-2 py-0.5 font-sans text-[9px] uppercase tracking-[0.16em] transition-colors ${
+                    active
+                      ? 'border-champagne bg-champagne text-plum'
+                      : 'border-champagne/60 bg-plum/90 text-pearl [@media(hover:hover)]:group-hover:border-champagne'
+                  }`}
+                >
+                  {item.label}
+                </span>
               </button>
             );
           })}

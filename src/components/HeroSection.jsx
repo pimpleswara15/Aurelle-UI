@@ -260,7 +260,7 @@ export function HeroSection({ onExploreCollections, onDiscoverStory }) {
             <button
               type="button"
               onClick={onExploreCollections}
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-3 bg-plum px-6 py-3.5 font-sans text-[11px] font-normal uppercase tracking-[0.2em] text-pearl transition-colors active:bg-aged-gold sm:w-auto"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-3 bg-plum px-6 py-3.5 font-sans text-[11px] font-normal uppercase tracking-[0.2em] text-pearl transition-all active:scale-[0.99] active:bg-aged-gold sm:w-auto"
             >
               <span>EXPLORE COLLECTION</span>
               <ArrowRight className="h-3.5 w-3.5 text-champagne" strokeWidth={1.5} />
@@ -269,7 +269,7 @@ export function HeroSection({ onExploreCollections, onDiscoverStory }) {
             <button
               type="button"
               onClick={onDiscoverStory}
-              className="inline-flex min-h-[48px] w-full items-center justify-center border border-champagne/60 px-6 py-3.5 font-sans text-[11px] font-normal uppercase tracking-[0.2em] text-plum transition-colors active:border-plum sm:w-auto"
+              className="inline-flex min-h-[48px] w-full items-center justify-center border border-champagne/60 px-6 py-3.5 font-sans text-[11px] font-normal uppercase tracking-[0.2em] text-plum transition-all active:scale-[0.99] active:border-plum sm:w-auto"
             >
               DISCOVER OUR STORY
             </button>

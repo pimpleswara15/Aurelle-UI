@@ -120,7 +120,7 @@ export function CollectionsSection({ onSelectCollection }) {
             type="button"
             onClick={() => onSelectCollection?.(diamondEdit.title)}
             data-cursor="EXPLORE"
-            className="group block w-full text-left"
+            className="group block w-full text-left active:opacity-90"
           >
             <ClipRevealPlate className="relative overflow-hidden bg-lavender/40">
               <div className="aspect-[4/3] w-full sm:aspect-[16/9] lg:aspect-[21/9]">
@@ -177,7 +177,7 @@ export function CollectionsSection({ onSelectCollection }) {
               type="button"
               onClick={() => onSelectCollection?.(goldenHeirlooms.title)}
               data-cursor="EXPLORE"
-              className="group block w-full text-left"
+              className="group block w-full text-left active:opacity-90"
             >
               <ClipRevealPlate className="relative overflow-hidden bg-pearl">
                 <div className="gem-pear aspect-[4/5] w-full overflow-hidden bg-ivory">
@@ -222,7 +222,7 @@ export function CollectionsSection({ onSelectCollection }) {
               type="button"
               onClick={() => onSelectCollection?.(pearlReverie.title)}
               data-cursor="EXPLORE"
-              className="group block w-full text-left"
+              className="group block w-full text-left active:opacity-90"
             >
               <ClipRevealPlate delay={0.12} className="relative overflow-hidden bg-pearl">
                 <div className="gem-oval aspect-[3/4] w-full overflow-hidden bg-lavender/30">
@@ -262,7 +262,7 @@ export function CollectionsSection({ onSelectCollection }) {
               type="button"
               onClick={() => onSelectCollection?.(eternalElegance.title)}
               data-cursor="EXPLORE"
-              className="group block w-full text-left"
+              className="group block w-full text-left active:opacity-90"
             >
               <ClipRevealPlate delay={0.18} className="relative overflow-hidden bg-lavender/35">
                 <div className="aspect-[3/4] w-full">

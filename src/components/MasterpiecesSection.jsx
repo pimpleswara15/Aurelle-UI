@@ -32,30 +32,19 @@ function EditorialPiece({
       {/* Pure Photography Plate — Zero Box, Zero Border, Zero Card Shadow */}
       <div className="relative">
         <ClipRevealPlate>
-          <div
-            role="button"
-            tabIndex={0}
-            onClick={() => onQuickView(product)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                onQuickView(product);
-              }
-            }}
-            aria-label={`Inspect ${product.name}`}
-            className="block w-full cursor-pointer text-left focus-visible:outline-offset-4"
-          >
-            <JewellersLoupe
-              src={product.image}
-              alt={`${product.name} — ${product.subtitle}`}
-              width={product.width}
-              height={product.height}
-              detailText={product.loupeDetail}
-              objectPosition={product.objectPosition}
-              className={`w-full bg-pearl ${aspectOverride || product.aspectClass}`}
-              imgClassName="transition-transform duration-[1100ms] ease-luxury [@media(hover:hover)]:group-hover:scale-[1.03]"
-            />
-          </div>
+          <JewellersLoupe
+            src={product.image}
+            alt={`${product.name} — ${product.subtitle}`}
+            width={product.width}
+            height={product.height}
+            detailText={product.loupeDetail}
+            objectPosition={product.objectPosition}
+            enableMobileZoom
+            onInspect={() => onQuickView(product)}
+            inspectLabel={`Inspect ${product.name}`}
+            className={`w-full bg-pearl ${aspectOverride || product.aspectClass}`}
+            imgClassName="transition-transform duration-[1100ms] ease-luxury [@media(hover:hover)]:group-hover:scale-[1.03]"
+          />
         </ClipRevealPlate>
 
         {/* Minimal Floating Wishlist Action (44x44 touch target, fills Champagne Gold) */}
@@ -64,7 +53,7 @@ function EditorialPiece({
           onClick={() => onToggleWishlist(product.id)}
           aria-label={isWishlisted ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
           aria-pressed={isWishlisted}
-          className="absolute right-2 top-2 z-20 flex h-11 w-11 items-center justify-center bg-pearl/85 text-plum backdrop-blur-sm transition-colors hover:bg-pearl"
+          className="absolute right-2 top-2 z-20 flex h-11 w-11 items-center justify-center bg-pearl/90 text-plum backdrop-blur-sm transition-colors active:scale-95 [@media(hover:hover)]:hover:bg-pearl"
         >
           <Heart
             className={`h-4 w-4 transition-colors duration-300 ${
@@ -254,7 +243,7 @@ export function MasterpiecesSection({
                   initial={reduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
-                  transition={{ duration: reduced ? 0.2 : 0.45, ease: LUXURY_EASE }}
+                  transition={{ duration: reduced ? 0.15 : 0.24, ease: LUXURY_EASE }}
                   className="mt-6 border-t border-champagne/30 pt-5"
                 >
                   <p className="font-display text-xl italic text-plum/90">
@@ -275,7 +264,7 @@ export function MasterpiecesSection({
                   initial={reduced ? { opacity: 0 } : { opacity: 0.2 }}
                   animate={{ opacity: 1 }}
                   exit={reduced ? { opacity: 0 } : { opacity: 0.2 }}
-                  transition={{ duration: reduced ? 0.2 : 0.5, ease: LUXURY_EASE }}
+                  transition={{ duration: reduced ? 0.15 : 0.24, ease: LUXURY_EASE }}
                   className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12"
                 >
                   <div className="sm:col-span-6">
