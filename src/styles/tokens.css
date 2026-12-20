@@ -1,0 +1,28 @@
+:root {
+  /* AURELLE Design Tokens */
+  --color-pearl: #faf8f6;
+  --color-lavender: #e9e0f2;
+  --color-plum: #29152f;
+  --color-champagne: #c6a46c;
+  --color-aged-gold: #7d5e2f;
+  --color-ivory: #f4efe8;
+  --color-rose: #d9bfc7;
+
+  /* Semantic Surfaces & Ink */
+  --surface-primary: var(--color-pearl);
+  --surface-secondary: var(--color-ivory);
+  --surface-lavender: var(--color-lavender);
+  --surface-dark: var(--color-plum);
+  --ink-primary: var(--color-plum);
+  --ink-muted: #5a4661;
+  --ink-gold: var(--color-aged-gold);
+  --line-champagne: rgba(198, 164, 108, 0.38);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Jost', system-ui, -apple-system, sans-serif;
+
+  /* Motion */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-reveal: 1.05s;
+}
