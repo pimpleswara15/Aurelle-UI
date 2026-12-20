@@ -27,7 +27,7 @@ export function Preloader({ onComplete }) {
 
     sessionStorage.setItem('aurelle_preloader_seen', '1');
     const start = performance.now();
-    const duration = 1150;
+    const duration = 780;
     let rafId;
 
     const tick = (now) => {
@@ -42,7 +42,7 @@ export function Preloader({ onComplete }) {
         setTimeout(() => {
           setShouldShow(false);
           onComplete?.();
-        }, 850);
+        }, 620);
       }
     };
 
@@ -63,7 +63,7 @@ export function Preloader({ onComplete }) {
           <motion.div
             initial={{ y: '0%' }}
             animate={splitting ? { y: '-102%' } : { y: '0%' }}
-            transition={{ duration: 0.85, ease: LUXURY_EASE }}
+            transition={{ duration: 0.62, ease: LUXURY_EASE }}
             className="absolute inset-x-0 top-0 h-1/2 border-b border-champagne/40 bg-gradient-to-b from-plum via-[#341c3b] to-plum shadow-2xl"
           />
 
@@ -71,7 +71,7 @@ export function Preloader({ onComplete }) {
           <motion.div
             initial={{ y: '0%' }}
             animate={splitting ? { y: '102%' } : { y: '0%' }}
-            transition={{ duration: 0.85, ease: LUXURY_EASE }}
+            transition={{ duration: 0.62, ease: LUXURY_EASE }}
             className="absolute inset-x-0 bottom-0 h-1/2 border-t border-champagne/40 bg-gradient-to-t from-plum via-[#341c3b] to-plum shadow-2xl"
           />
 

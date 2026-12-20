@@ -79,9 +79,16 @@ All local assets are WebP (quality 92) derived from 13 custom-generated haute jo
 - **20. Mobile Navigation Refinement**: `BUILT` — Deep-plum full-screen mobile menu with staggered serif links, scroll lock, `44px` close target, `Escape` dismissal, and focus restoration.
 - **21. Finishing Details**: `BUILT` — `1.5px` champagne scroll-progress bar under nav and `44px` `BackToTopRing` progress button.
 
-### Verification Summary (Final)
-- Checked `320`, `375`, `390`, `430`, `768`, `1024`, `1280`, and `1536` widths: `scrollWidth === clientWidth`, `0` overflow offenders, `0` broken images, and `0` console/page errors.
-- Verified 4× CPU-throttled mobile emulation (`375px`) and visually inspected desktop & mobile screenshots for all Tier 1–4 upgrades.
+### Verification Summary (Final — 10-Width Parity & Touch Audit)
+- **Git check**: Verified `origin` remote (`https://github.com/pimpleswara15/Aurelle-UI.git`) and clean initial status prior to mobile parity edits.
+- **10-Width Responsive & Overflow Check**: Verified `scrollWidth === clientWidth`, `0` overflow offenders, `0` broken images, and `0` console/page errors across `320`, `375`, `390`, `430`, `768`, `820`, `1024`, `1280`, `1440`, and `1536` px, plus mobile landscape (`667×375`).
+- **Desktop–Mobile Parity & Touch Fixes Applied**:
+  - Updated `Navbar.jsx` so the `USD / EUR / INR` currency toggle appears cleanly from `1024px+` (`lg:flex`) with single-line `whitespace-nowrap` nav links, while remaining inside the deep-plum mobile drawer below `1024px`.
+  - Upgraded `JewellersLoupe.jsx` with a touch-capable `2.2× Loupe` mode (`touch-action: none` finger drag when active, clamped lens inside container, `bottom-left` toggle so it never collides with top-right modal close or wishlist buttons).
+  - Updated `QuickViewModal.jsx` with `z-40` pinned close button and `JewellersLoupe` touch support inside Private Viewing mode.
+  - Updated `Preloader.jsx` ring-box opening sequence to `~1.4s` total duration (`<= 1.5s`).
+  - Added mobile parity labels in `HeroSection.jsx`, `CollectionsSection.jsx` (*On The Silhouette*), and `MasterpiecesSection.jsx` (*Tap to inspect · 2.2× Loupe*).
+- **Touch & 4× CPU Throttling Check**: Tested mobile menu, `INR` currency switch persisting into Quick View & Bag Drawer, `2.2×` touch loupe, Campaign hotspots, Private Viewing, and landscape orientation under 4× CPU throttling (`375px`), and visually inspected `375px`, `390px`, `1024px`, and `1440px` screenshots.
 
 ## 6. Post-Deployment TODOs
 - Update the absolute `og:image` and `twitter:image` base URL in `index.html` from the placeholder `https://aurelle-joaillerie.example.com/og-preview.jpg` to the live production domain after deployment.

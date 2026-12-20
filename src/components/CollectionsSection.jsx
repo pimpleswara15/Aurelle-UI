@@ -280,7 +280,7 @@ export function CollectionsSection({ onSelectCollection }) {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-plum/0 transition-colors duration-700 ease-luxury [@media(hover:hover)]:group-hover:bg-plum/18"
                 />
-                <span className="editorial-label absolute right-4 top-5 hidden text-[10px] text-pearl/90 drop-shadow [writing-mode:vertical-rl] sm:block">
+                <span className="editorial-label absolute right-3 top-4 bg-plum/40 px-1.5 py-1 text-[10px] text-pearl/95 backdrop-blur-[2px] [writing-mode:vertical-rl] sm:right-4 sm:top-5 sm:bg-transparent sm:p-0 sm:backdrop-blur-none sm:drop-shadow">
                   On The Silhouette
                 </span>
               </ClipRevealPlate>

@@ -124,7 +124,7 @@ export function Navbar({
               <Menu className="h-5 w-5" strokeWidth={1.35} />
             </button>
 
-            <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
+            <nav aria-label="Primary navigation" className="hidden items-center gap-4 lg:flex xl:gap-7">
               {NAV_LINKS.slice(0, 3).map((item) =>
                 item.hasMega ? (
                   <div
@@ -137,7 +137,7 @@ export function Navbar({
                       onFocus={openMega}
                       onClick={(e) => handleNavClick(e, item.href)}
                       aria-expanded={megaOpen}
-                      className="editorial-underline py-2 font-sans text-[11px] font-normal uppercase tracking-[0.2em] text-plum transition-colors hover:text-aged-gold"
+                      className="editorial-underline whitespace-nowrap py-2 font-sans text-[11px] font-normal uppercase tracking-[0.18em] text-plum transition-colors hover:text-aged-gold xl:tracking-[0.2em]"
                     >
                       {item.label}
                     </a>
@@ -148,7 +148,7 @@ export function Navbar({
                     href={item.href}
                     onMouseEnter={() => setMegaOpen(false)}
                     onClick={(e) => handleNavClick(e, item.href)}
-                    className="editorial-underline py-2 font-sans text-[11px] font-normal uppercase tracking-[0.2em] text-plum transition-colors hover:text-aged-gold"
+                    className="editorial-underline whitespace-nowrap py-2 font-sans text-[11px] font-normal uppercase tracking-[0.18em] text-plum transition-colors hover:text-aged-gold xl:tracking-[0.2em]"
                   >
                     {item.label}
                   </a>
@@ -209,15 +209,15 @@ export function Navbar({
           </a>
 
           {/* Right: Remaining Links + Utility Actions */}
-          <div className="flex min-w-0 items-center gap-1 sm:gap-4 lg:gap-7">
-            <nav aria-label="Secondary navigation" className="hidden items-center gap-7 lg:flex">
+          <div className="flex min-w-0 items-center gap-1 sm:gap-3 lg:gap-4 xl:gap-7">
+            <nav aria-label="Secondary navigation" className="hidden items-center gap-4 lg:flex xl:gap-7">
               {NAV_LINKS.slice(3).map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onMouseEnter={() => setMegaOpen(false)}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  className="editorial-underline py-2 font-sans text-[11px] font-normal uppercase tracking-[0.2em] text-plum transition-colors hover:text-aged-gold"
+                  className="editorial-underline whitespace-nowrap py-2 font-sans text-[11px] font-normal uppercase tracking-[0.18em] text-plum transition-colors hover:text-aged-gold xl:tracking-[0.2em]"
                 >
                   {item.label}
                 </a>
@@ -225,9 +225,9 @@ export function Navbar({
             </nav>
 
             <div className="flex items-center gap-0 sm:gap-1.5">
-              {/* Tier 3.17 Desktop Currency Toggle (Illustrative Sample Rates) */}
+              {/* Tier 3.17 Desktop/Laptop Currency Toggle (Illustrative Sample Rates, visible from lg 1024px+) */}
               <div
-                className="mr-2 hidden items-center border-r border-champagne/35 pr-3 xl:flex"
+                className="mr-1 hidden items-center border-r border-champagne/35 pr-2 lg:flex xl:mr-2 xl:pr-3"
                 role="group"
                 aria-label="Display currency (illustrative sample rates)"
               >

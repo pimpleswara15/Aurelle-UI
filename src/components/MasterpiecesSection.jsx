@@ -101,8 +101,11 @@ function EditorialPiece({
             <span>Quick View</span>
           </button>
 
-          <span className="hidden font-display text-xs italic text-plum/55 lg:inline">
+          <span className="hidden font-display text-xs italic text-plum/60 lg:inline">
             Hover for 2.2× Loupe
+          </span>
+          <span className="font-display text-xs italic text-plum/65 lg:hidden">
+            Tap to inspect · 2.2× Loupe
           </span>
         </div>
       </div>

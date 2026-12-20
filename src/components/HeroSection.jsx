@@ -54,7 +54,7 @@ export function HeroSection({ onExploreCollections, onDiscoverStory }) {
             initial={reduced ? { opacity: 1 } : { opacity: 0.4, scale: 1.06 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.4, ease: LUXURY_EASE }}
-            className={`h-full w-full object-cover object-[68%_center] ${
+            className={`h-full w-full object-cover object-[80%_center] xl:object-[68%_center] ${
               reduced ? '' : 'hero-ken-burns'
             }`}
           />
@@ -62,7 +62,7 @@ export function HeroSection({ onExploreCollections, onDiscoverStory }) {
           {/* Subtle Left-Side Silk-Pearl Gradient Scrim for WCAG AA Contrast without obscuring jewellery */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-pearl/92 via-lavender/55 via-45% to-transparent"
+            className="absolute inset-0 bg-gradient-to-r from-pearl/95 via-lavender/62 via-48% to-transparent"
           />
 
           {/* Cursor-Reactive Specular Light Sweep */}
@@ -200,7 +200,7 @@ export function HeroSection({ onExploreCollections, onDiscoverStory }) {
       <div className="flex min-h-[calc(100svh-4rem)] flex-col justify-between lg:hidden">
         {/* Jewellery Focal Frame */}
         <div className="relative w-full overflow-hidden bg-lavender/40">
-          <div className="aspect-[4/3] w-full sm:aspect-[16/10]">
+          <div className="aspect-[4/3] max-h-[54svh] w-full sm:aspect-[16/10]">
             <motion.img
               src="/images/hero-jewellery.webp"
               alt="AURELLE 18k champagne gold diamond necklace and pear-cut diamond solitaire ring on lavender silk"
@@ -218,8 +218,8 @@ export function HeroSection({ onExploreCollections, onDiscoverStory }) {
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-pearl via-pearl/65 to-transparent"
           />
-          <span className="editorial-label absolute bottom-4 left-4 text-[10px] text-aged-gold sm:left-8">
-            N° 01 · Haute Joaillerie
+          <span className="editorial-label absolute bottom-4 left-4 right-4 truncate text-[10px] text-aged-gold sm:left-8">
+            N° 01 · Haute Joaillerie · Paris
           </span>
         </div>
 

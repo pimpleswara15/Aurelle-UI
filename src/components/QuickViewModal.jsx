@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, Calendar, Check, Heart, ShoppingBag, Sparkles, X } from 'lucide-react';
 import { formatPrice } from '../utils/currency';
+import { JewellersLoupe } from './JewellersLoupe';
 import { LUXURY_EASE } from './RevealText';
 import { useReducedMotionSafe } from '../hooks/useReducedMotionSafe';
 
@@ -177,7 +178,7 @@ export function QuickViewModal({
               type="button"
               onClick={onClose}
               aria-label="Close Quick View"
-              className={`absolute right-3 top-3 z-30 flex h-11 w-11 items-center justify-center shadow-sm transition-colors ${
+              className={`absolute right-3 top-3 z-40 flex h-11 w-11 items-center justify-center shadow-sm transition-colors ${
                 privateMode
                   ? 'bg-plum/90 text-pearl hover:text-champagne'
                   : 'bg-pearl/95 text-plum hover:text-aged-gold'
@@ -190,15 +191,17 @@ export function QuickViewModal({
             {privateMode ? (
               <div className="grid max-h-[92dvh] grid-cols-1 overflow-y-auto overscroll-contain lg:grid-cols-12">
                 <div className="relative bg-plum lg:col-span-7">
-                  <img
+                  <JewellersLoupe
                     src={product.image}
                     alt={`${product.name} private viewing`}
                     width={product.width}
                     height={product.height}
-                    className="aspect-[4/3] h-full w-full object-cover lg:aspect-auto"
-                    style={{ objectPosition: product.objectPosition }}
+                    detailText={product.loupeDetail}
+                    objectPosition={product.objectPosition}
+                    enableMobileZoom
+                    className="aspect-[4/3] h-full w-full lg:aspect-auto"
                   />
-                  <span className="editorial-label absolute bottom-4 left-4 bg-plum/85 px-3 py-1 text-[10px] text-champagne backdrop-blur-sm">
+                  <span className="editorial-label pointer-events-none absolute left-4 top-4 z-20 bg-plum/85 px-3 py-1 text-[10px] text-champagne backdrop-blur-sm">
                     Private Viewing Salon · Place Vendôme
                   </span>
                 </div>
