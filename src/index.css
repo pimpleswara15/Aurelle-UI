@@ -34,10 +34,21 @@
     text-wrap: balance;
   }
 
-  /* Accessible visible focus rings */
+  /* Accessible visible focus rings & instant first-tap mobile response */
   :focus-visible {
     outline: 1.5px solid var(--color-champagne);
     outline-offset: 3px;
+  }
+
+  button,
+  a,
+  [role='button'],
+  [role='tab'],
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 

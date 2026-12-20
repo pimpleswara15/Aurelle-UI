@@ -25,10 +25,11 @@ import {
   ScrollProgressBar,
   SilkFoldDivider,
 } from './components/AtmosphereOverlays';
-import { useReducedMotionSafe } from './hooks/useReducedMotionSafe';
+import { useFinePointer, useReducedMotionSafe } from './hooks/useReducedMotionSafe';
 
 export default function App() {
   const reduced = useReducedMotionSafe();
+  const isFine = useFinePointer();
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [wishlistOpen, setWishlistOpen] = useState(false);
@@ -40,9 +41,10 @@ export default function App() {
   const [wishlistIds, setWishlistIds] = useState([]);
   const [bagItems, setBagItems] = useState([]);
 
-  // Initialize Lenis smooth scrolling (disabled under prefers-reduced-motion)
+  // Initialize Lenis smooth wheel scrolling on desktop fine-pointer devices only;
+  // touch devices retain native momentum scrolling with zero scroll-hijacking
   useEffect(() => {
-    if (reduced) {
+    if (reduced || !isFine) {
       window.__aurelleLenis = null;
       return;
     }
@@ -51,7 +53,6 @@ export default function App() {
       duration: 1.25,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.4,
     });
     window.__aurelleLenis = lenis;
 
@@ -67,17 +68,26 @@ export default function App() {
       lenis.destroy();
       window.__aurelleLenis = null;
     };
-  }, [reduced]);
+  }, [reduced, isFine]);
 
-  const scrollToSection = useCallback((selector) => {
-    const el = document.querySelector(selector);
-    if (!el) return;
-    if (window.__aurelleLenis) {
-      window.__aurelleLenis.scrollTo(el, { offset: -12 });
-    } else {
-      el.scrollIntoView({ behavior: 'auto' });
-    }
-  }, []);
+  const scrollToSection = useCallback(
+    (selector) => {
+      // Ensure body scroll & Lenis are unlocked if triggered immediately on drawer/menu close
+      document.body.style.overflow = '';
+      window.__aurelleLenis?.start();
+
+      requestAnimationFrame(() => {
+        const el = document.querySelector(selector);
+        if (!el) return;
+        if (window.__aurelleLenis) {
+          window.__aurelleLenis.scrollTo(el, { offset: -12 });
+        } else {
+          el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
+    },
+    [reduced]
+  );
 
   const handleToggleWishlist = useCallback((productId) => {
     setWishlistIds((prev) =>
