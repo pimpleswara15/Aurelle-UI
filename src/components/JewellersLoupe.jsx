@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { ZoomIn, ZoomOut } from 'lucide-react';
 import { useFinePointer, useReducedMotionSafe } from '../hooks/useReducedMotionSafe';
 
@@ -17,6 +17,7 @@ export function JewellersLoupe({
   inspectLabel,
   children,
 }) {
+  const instanceId = useId();
   const containerRef = useRef(null);
   const isFine = useFinePointer();
   const reduced = useReducedMotionSafe();
@@ -36,6 +37,32 @@ export function JewellersLoupe({
 
   const loupeSize = hoverActive ? 156 : 128;
   const zoom = 2.2;
+
+  // Ensure only one touch loupe is active at a time & outside tap dismisses it cleanly
+  useEffect(() => {
+    if (hoverActive || !touchMode) return;
+
+    const onOtherLoupe = (e) => {
+      if (e.detail !== instanceId) {
+        setTouchMode(false);
+        setLoupe((prev) => ({ ...prev, visible: false }));
+      }
+    };
+
+    const onOutsidePointerDown = (e) => {
+      if (containerRef.current && !containerRef.current.contains(e.target)) {
+        setTouchMode(false);
+        setLoupe((prev) => ({ ...prev, visible: false }));
+      }
+    };
+
+    window.addEventListener('aurelle:loupe-open', onOtherLoupe);
+    document.addEventListener('pointerdown', onOutsidePointerDown);
+    return () => {
+      window.removeEventListener('aurelle:loupe-open', onOtherLoupe);
+      document.removeEventListener('pointerdown', onOutsidePointerDown);
+    };
+  }, [hoverActive, touchMode, instanceId]);
 
   const updateLoupeAtPoint = (clientX, clientY) => {
     if (!containerRef.current) return;
@@ -76,6 +103,7 @@ export function JewellersLoupe({
       setTouchMode(false);
       setLoupe((prev) => ({ ...prev, visible: false }));
     } else {
+      window.dispatchEvent(new CustomEvent('aurelle:loupe-open', { detail: instanceId }));
       const rect = containerRef.current.getBoundingClientRect();
       setTouchMode(true);
       setLoupe({

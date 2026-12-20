@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, ChevronDown, X } from 'lucide-react';
 import { COLLECTIONS } from '../data/aurelleData';
 import { ClipRevealPlate, LUXURY_EASE, RevealLine } from './RevealText';
 import { useFinePointer, useReducedMotionSafe } from '../hooks/useReducedMotionSafe';
@@ -9,11 +9,32 @@ export function CollectionsSection({ onSelectCollection }) {
   const reduced = useReducedMotionSafe();
   const isFine = useFinePointer();
   const listRef = useRef(null);
+  const mobileDirRef = useRef(null);
   const [hoveredItem, setHoveredItem] = useState(null);
+  const [tappedPreviewId, setTappedPreviewId] = useState(null);
   const [previewPos, setPreviewPos] = useState({ x: 0, y: 0 });
   const [diamondEdit, goldenHeirlooms, pearlReverie, eternalElegance] = COLLECTIONS;
 
   const canHoverPreview = isFine && !reduced;
+
+  // Outside-tap dismissal for mobile tap-to-preview directory
+  useEffect(() => {
+    if (!tappedPreviewId) return;
+    const onOutside = (e) => {
+      if (mobileDirRef.current && !mobileDirRef.current.contains(e.target)) {
+        setTappedPreviewId(null);
+      }
+    };
+    const onEsc = (e) => {
+      if (e.key === 'Escape') setTappedPreviewId(null);
+    };
+    document.addEventListener('pointerdown', onOutside);
+    window.addEventListener('keydown', onEsc);
+    return () => {
+      document.removeEventListener('pointerdown', onOutside);
+      window.removeEventListener('keydown', onEsc);
+    };
+  }, [tappedPreviewId]);
 
   const handleListMove = (e) => {
     if (!canHoverPreview || !listRef.current) return;
@@ -112,6 +133,106 @@ export function CollectionsSection({ onSelectCollection }) {
               />
             </div>
           )}
+        </div>
+
+        {/* Mobile & Tablet Tap-to-Preview Editorial Directory (< lg) */}
+        <div ref={mobileDirRef} className="mt-8 border-b border-champagne/35 pb-6 lg:hidden">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <span className="editorial-label small-caps text-[10px] text-aged-gold">
+              Editorial Directory · Tap to Preview
+            </span>
+            <span className="editorial-label text-[10px] text-plum/60">04 Editions</span>
+          </div>
+
+          <div className="divide-y divide-champagne/25">
+            {COLLECTIONS.map((col) => {
+              const isExpanded = tappedPreviewId === col.id;
+              return (
+                <div key={col.id} className="py-2">
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    onClick={() =>
+                      setTappedPreviewId((prev) => (prev === col.id ? null : col.id))
+                    }
+                    className="flex min-h-[48px] w-full items-center justify-between gap-3 py-2 text-left active:opacity-80"
+                  >
+                    <div className="flex min-w-0 items-baseline gap-3">
+                      <span className="font-sans text-[11px] tracking-[0.2em] text-aged-gold">
+                        {col.number}
+                      </span>
+                      <span
+                        className={`truncate font-display text-2xl font-light text-plum ${
+                          isExpanded ? 'italic text-aged-gold' : ''
+                        }`}
+                      >
+                        {col.title}
+                      </span>
+                    </div>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 text-aged-gold transition-transform duration-300 ${
+                        isExpanded ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isExpanded && (
+                      <motion.div
+                        initial={reduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                        animate={
+                          reduced ? { opacity: 1 } : { opacity: 1, height: 'auto' }
+                        }
+                        exit={reduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                        transition={{ duration: 0.32, ease: LUXURY_EASE }}
+                        className="overflow-hidden"
+                      >
+                        <div className="mt-2 mb-3 grid grid-cols-12 items-center gap-4 border border-champagne/35 bg-ivory p-3">
+                          <img
+                            src={col.image}
+                            alt={`${col.title} preview`}
+                            width={col.width}
+                            height={col.height}
+                            className="col-span-5 aspect-[4/5] w-full object-cover"
+                            style={{ objectPosition: col.objectPosition }}
+                          />
+                          <div className="col-span-7 min-w-0">
+                            <div className="flex items-start justify-between gap-1">
+                              <p className="editorial-label text-[9px] text-aged-gold">
+                                {col.subtitle}
+                              </p>
+                              <button
+                                type="button"
+                                onClick={() => setTappedPreviewId(null)}
+                                aria-label={`Close ${col.title} preview`}
+                                className="-mr-1 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center text-plum/70 active:text-plum"
+                              >
+                                <X className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+                            <p className="mt-1 font-sans text-[13px] font-light leading-snug text-plum/85">
+                              {col.description}
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setTappedPreviewId(null);
+                                onSelectCollection?.(col.title);
+                              }}
+                              className="mt-3 inline-flex min-h-[44px] items-center gap-2 bg-plum px-4 font-sans text-[10px] uppercase tracking-[0.18em] text-pearl active:bg-aged-gold"
+                            >
+                              <span>Explore</span>
+                              <ArrowUpRight className="h-3.5 w-3.5 text-champagne" />
+                            </button>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         {/* 01 — Full-Bleed Horizontal Editorial Banner */}

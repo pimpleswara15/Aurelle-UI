@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Heart, Menu, Search, ShoppingBag, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Heart, Menu, Search, ShoppingBag, X } from 'lucide-react';
 import { COLLECTIONS } from '../data/aurelleData';
 import { LUXURY_EASE } from './RevealText';
 import { useFinePointer, useReducedMotionSafe } from '../hooks/useReducedMotionSafe';
@@ -36,6 +36,7 @@ export function Navbar({
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
+  const [mobileCollectionsOpen, setMobileCollectionsOpen] = useState(false);
   const [burstKey, setBurstKey] = useState(0);
   const [hoveredCol, setHoveredCol] = useState(COLLECTIONS[0]);
   const reduced = useReducedMotionSafe();
@@ -74,14 +75,23 @@ export function Navbar({
     };
   }, [menuOpen]);
 
-  // Close desktop mega-menu on Escape
+  // Close desktop mega-menu on Escape or outside pointerdown (supports touchscreens at lg+)
   useEffect(() => {
     if (!megaOpen) return;
     const onKey = (e) => {
       if (e.key === 'Escape') setMegaOpen(false);
     };
+    const onOutside = (e) => {
+      if (!e.target?.closest?.('header')) {
+        setMegaOpen(false);
+      }
+    };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onOutside);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onOutside);
+    };
   }, [megaOpen]);
 
   const openMega = () => {
@@ -132,7 +142,7 @@ export function Navbar({
                   <div
                     key={item.href}
                     onMouseEnter={openMega}
-                    className="relative"
+                    className="relative flex items-center gap-0.5"
                   >
                     <a
                       href={item.href}
@@ -143,6 +153,21 @@ export function Navbar({
                     >
                       {item.label}
                     </a>
+                    {!isFine && (
+                      <button
+                        type="button"
+                        onClick={() => setMegaOpen((prev) => !prev)}
+                        aria-label="Toggle collections submenu"
+                        aria-expanded={megaOpen}
+                        className="flex h-11 w-8 items-center justify-center text-plum active:text-aged-gold"
+                      >
+                        <ChevronDown
+                          className={`h-3.5 w-3.5 transition-transform duration-300 ${
+                            megaOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                    )}
                   </div>
                 ) : (
                   <a
@@ -407,33 +432,73 @@ export function Navbar({
               </button>
             </div>
 
-            <nav aria-label="Mobile menu links" className="my-8 flex flex-col gap-3">
+            <nav aria-label="Mobile menu links" className="my-6 flex flex-col gap-2">
               {NAV_LINKS.map((item, idx) => (
-                <div key={item.href} className="overflow-hidden border-b border-champagne/15 pb-3">
-                  <motion.a
-                    href={item.href}
-                    onClick={(e) => handleNavClick(e, item.href)}
-                    initial={reduced ? { opacity: 0 } : { y: '100%', opacity: 0 }}
-                    animate={
-                      reduced
-                        ? { opacity: 1 }
-                        : {
-                            y: '0%',
-                            opacity: 1,
-                            transition: {
-                              duration: 0.75,
-                              delay: 0.12 + idx * 0.06,
-                              ease: LUXURY_EASE,
-                            },
-                          }
-                    }
-                    className="flex min-h-[48px] items-baseline justify-between font-display text-3xl font-light text-pearl transition-colors active:text-champagne [@media(hover:hover)]:hover:text-champagne"
-                  >
-                    <span>{item.label}</span>
-                    <span className="font-sans text-[11px] tracking-[0.24em] text-champagne/80">
-                      0{idx + 1}
-                    </span>
-                  </motion.a>
+                <div key={item.href} className="overflow-hidden border-b border-champagne/15 pb-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <motion.a
+                      href={item.href}
+                      onClick={(e) => handleNavClick(e, item.href)}
+                      initial={reduced ? { opacity: 0 } : { y: '100%', opacity: 0 }}
+                      animate={
+                        reduced
+                          ? { opacity: 1 }
+                          : {
+                              y: '0%',
+                              opacity: 1,
+                              transition: {
+                                duration: 0.75,
+                                delay: 0.12 + idx * 0.06,
+                                ease: LUXURY_EASE,
+                              },
+                            }
+                      }
+                      className="flex min-h-[48px] flex-1 items-baseline justify-between font-display text-3xl font-light text-pearl transition-colors active:text-champagne hover:text-champagne"
+                    >
+                      <span>{item.label}</span>
+                      <span className="font-sans text-[11px] tracking-[0.24em] text-champagne/80">
+                        0{idx + 1}
+                      </span>
+                    </motion.a>
+
+                    {item.hasMega && (
+                      <button
+                        type="button"
+                        onClick={() => setMobileCollectionsOpen((prev) => !prev)}
+                        aria-expanded={mobileCollectionsOpen}
+                        aria-label="Expand collections submenu"
+                        className="flex h-11 w-11 shrink-0 items-center justify-center text-champagne active:opacity-75"
+                      >
+                        <ChevronDown
+                          className={`h-5 w-5 transition-transform duration-300 ${
+                            mobileCollectionsOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                    )}
+                  </div>
+
+                  {item.hasMega && mobileCollectionsOpen && (
+                    <div className="mt-2 space-y-1 border-l border-champagne/30 pl-4 pb-2">
+                      {COLLECTIONS.map((col) => (
+                        <button
+                          key={col.id}
+                          type="button"
+                          onClick={() => {
+                            setMenuOpen(false);
+                            setMobileCollectionsOpen(false);
+                            onSelectCollection?.(col.title);
+                          }}
+                          className="flex min-h-[44px] w-full items-center justify-between text-left font-display text-xl font-light text-lavender active:text-champagne"
+                        >
+                          <span>{col.title}</span>
+                          <span className="font-sans text-[10px] uppercase tracking-[0.16em] text-champagne/80">
+                            {col.pieceCount}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
             </nav>
